@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kit Formation — Marketing Digital RNCP 41107</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0e0f13;
+  --surface: #16181f;
+  --surface2: #1e2029;
+  --border: rgba(255,255,255,0.07);
+  --text: #f0f0ee;
+  --muted: #8a8a96;
+  --accent1: #7c6dfa;
+  --accent2: #2ecfa8;
+  --accent3: #f5a623;
+  --accent4: #f0506e;
+  --accent5: #4db3ff;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* HERO */
+.hero {
+  position: relative;
+  padding: 80px 40px 60px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(124,109,250,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124,109,250,0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+}
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+.orb1 { width: 400px; height: 400px; background: rgba(124,109,250,0.18); top: -100px; left: -80px; }
+.orb2 { width: 300px; height: 300px; background: rgba(46,207,168,0.12); top: 20px; right: 0; }
+.hero-inner { position: relative; max-width: 900px; margin: 0 auto; }
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(124,109,250,0.15);
+  border: 1px solid rgba(124,109,250,0.3);
+  border-radius: 99px;
+  padding: 5px 14px;
+  font-size: 12px; font-weight: 500; letter-spacing: 0.05em;
+  color: #b0a8ff;
+  margin-bottom: 24px;
+  animation: fadeup 0.6s ease both;
+}
+.hero-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #7c6dfa; }
+h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(32px, 5vw, 54px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  animation: fadeup 0.6s 0.1s ease both;
+}
+h1 span { color: var(--accent2); }
+.hero-sub {
+  color: var(--muted);
+  font-size: 16px;
+  max-width: 540px;
+  margin-top: 16px;
+  animation: fadeup 0.6s 0.2s ease both;
+}
+.hero-pills {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin-top: 28px;
+  animation: fadeup 0.6s 0.3s ease both;
+}
+.pill {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  padding: 5px 14px;
+  font-size: 12px; color: var(--muted);
+}
+
+/* NAV TABS */
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(14,15,19,0.9);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 40px;
+  display: flex; gap: 4px;
+  overflow-x: auto;
+}
+.nav-btn {
+  background: none; border: none; cursor: pointer;
+  color: var(--muted);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px; font-weight: 500;
+  padding: 14px 16px;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: color 0.2s, border-color 0.2s;
+}
+.nav-btn:hover { color: var(--text); }
+.nav-btn.active { color: var(--text); border-bottom-color: var(--accent1); }
+
+/* SECTIONS */
+.section { display: none; padding: 48px 40px; max-width: 1000px; margin: 0 auto; animation: fadeup 0.4s ease both; }
+.section.visible { display: block; }
+
+/* SONDAGE PAGE */
+.sondage-header {
+  display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+  margin-bottom: 36px;
+}
+.sondage-title { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 700; }
+.progress-wrap { display: flex; align-items: center; gap: 12px; }
+.progress-bar {
+  width: 200px; height: 6px;
+  background: var(--surface2);
+  border-radius: 3px; overflow: hidden;
+}
+.progress-fill {
+  height: 100%; background: linear-gradient(90deg, var(--accent1), var(--accent2));
+  border-radius: 3px;
+  transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+}
+.progress-label { font-size: 13px; color: var(--muted); white-space: nowrap; }
+
+.bloc-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted);
+  display: flex; align-items: center; gap: 8px;
+  margin-bottom: 16px;
+}
+.bloc-label::before { content: ''; flex: 1; height: 1px; background: var(--border); }
+.bloc-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+.comp-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin-bottom: 12px;
+  transition: border-color 0.2s;
+}
+.comp-card:hover { border-color: rgba(255,255,255,0.14); }
+.comp-card.answered { border-color: rgba(46,207,168,0.25); }
+
+.comp-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.comp-name { font-weight: 500; font-size: 14px; }
+.comp-tool { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+.scale-btns {
+  display: flex; gap: 6px; flex-wrap: wrap;
+}
+.scale-btn {
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 12px; font-weight: 500;
+  cursor: pointer;
+  color: var(--muted);
+  transition: all 0.15s;
+  font-family: 'DM Sans', sans-serif;
+  white-space: nowrap;
+}
+.scale-btn:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
+.scale-btn.sel-know { background: rgba(46,207,168,0.15); border-color: rgba(46,207,168,0.4); color: #2ecfa8; }
+.scale-btn.sel-no   { background: rgba(240,80,110,0.15); border-color: rgba(240,80,110,0.4); color: #f0506e; }
+.scale-btn.sel-want { background: rgba(124,109,250,0.15); border-color: rgba(124,109,250,0.4); color: #b0a8ff; }
+
+.bloc-group { margin-bottom: 40px; }
+.bloc-accent { width: 4px; height: 100%; border-radius: 2px; }
+
+/* RESULTATS */
+.results-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 36px;
+}
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 24px;
+  text-align: center;
+}
+.stat-num { font-family: 'Syne', sans-serif; font-size: 36px; font-weight: 800; }
+.stat-lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.num-know { color: var(--accent2); }
+.num-no   { color: var(--accent4); }
+.num-want { color: var(--accent1); }
+
+.radar-section { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 28px; margin-bottom: 24px; }
+.radar-title { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; margin-bottom: 20px; }
+
+.bar-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.bar-name { font-size: 13px; width: 180px; flex-shrink: 0; color: var(--muted); }
+.bar-track { flex: 1; height: 8px; background: var(--surface2); border-radius: 4px; overflow: hidden; position: relative; }
+.bar-fill-know { height: 100%; border-radius: 4px; background: var(--accent2); transition: width 0.8s cubic-bezier(0.4,0,0.2,1); }
+.bar-fill-no   { height: 100%; border-radius: 4px; background: var(--accent4); transition: width 0.8s cubic-bezier(0.4,0,0.2,1); }
+.bar-fill-want { height: 100%; border-radius: 4px; background: var(--accent1); transition: width 0.8s cubic-bezier(0.4,0,0.2,1); }
+.bar-pct { font-size: 12px; color: var(--muted); width: 36px; text-align: right; }
+
+.priority-list { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
+.priority-title { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; margin-bottom: 16px; }
+.priority-item {
+  display: flex; align-items: center; gap: 14px;
+  padding: 10px 0; border-bottom: 1px solid var(--border);
+}
+.priority-item:last-child { border-bottom: none; }
+.prio-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.prio-name { flex: 1; font-size: 13px; }
+.prio-badge {
+  font-size: 11px; font-weight: 600; padding: 3px 10px;
+  border-radius: 99px;
+}
+.prio-high { background: rgba(240,80,110,0.15); color: #f0506e; }
+.prio-med  { background: rgba(245,166,35,0.15); color: #f5a623; }
+
+/* PLAN PAGE */
+.plan-timeline { position: relative; padding-left: 32px; }
+.plan-timeline::before {
+  content: ''; position: absolute; left: 10px; top: 0; bottom: 0;
+  width: 2px; background: var(--border);
+  border-radius: 1px;
+}
+.plan-module {
+  position: relative; margin-bottom: 28px;
+}
+.plan-module::before {
+  content: ''; position: absolute; left: -26px; top: 18px;
+  width: 12px; height: 12px; border-radius: 50%;
+  border: 2px solid var(--bg);
+}
+.mod-m1::before { background: #7c6dfa; }
+.mod-m2::before { background: #2ecfa8; }
+.mod-m3::before { background: #f5a623; }
+.mod-m4::before { background: #4db3ff; }
+.mod-m5::before { background: #f0506e; }
+.mod-m6::before { background: #a3e048; }
+
+.mod-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 24px;
+  transition: border-color 0.2s, transform 0.2s;
+  cursor: default;
+}
+.mod-box:hover { border-color: rgba(255,255,255,0.14); transform: translateX(4px); }
+.mod-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.mod-num-badge {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+  padding: 3px 10px; border-radius: 99px; text-transform: uppercase;
+}
+.mod-duration { font-size: 12px; color: var(--muted); }
+.mod-title-text { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+.mod-desc { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 12px; }
+.mod-tags-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.mod-tag {
+  font-size: 11px; padding: 3px 9px;
+  border: 1px solid var(--border);
+  border-radius: 99px; color: var(--muted);
+}
+
+/* EVAL PAGE */
+.eval-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.eval-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 22px; position: relative; overflow: hidden;
+}
+.eval-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+}
+.eval-diag::before { background: var(--accent1); }
+.eval-form::before { background: var(--accent2); }
+.eval-somm::before { background: var(--accent3); }
+.eval-auto::before { background: var(--accent5); }
+.eval-type { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.eval-name { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+.eval-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+.eval-moment {
+  display: inline-block; margin-top: 12px;
+  font-size: 11px; font-weight: 500; padding: 4px 10px;
+  border-radius: 99px; background: var(--surface2);
+  color: var(--muted);
+}
+
+/* BTNS */
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--accent1);
+  color: #fff;
+  border: none; border-radius: 10px;
+  padding: 12px 24px;
+  font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+}
+.btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+.btn-primary:active { transform: scale(0.98); }
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border); border-radius: 10px;
+  padding: 12px 24px;
+  font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+.btn-outline:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
+
+.alert {
+  background: rgba(124,109,250,0.1); border: 1px solid rgba(124,109,250,0.25);
+  border-radius: 12px; padding: 14px 18px;
+  font-size: 13px; color: #c5bfff; line-height: 1.6; margin-top: 20px;
+}
+
+@keyframes fadeup {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 640px) {
+  .hero { padding: 48px 20px 40px; }
+  .nav { padding: 0 16px; }
+  .section { padding: 32px 20px; }
+  .results-grid { grid-template-columns: 1fr; }
+  .eval-grid { grid-template-columns: 1fr; }
+  .sondage-header { flex-direction: column; }
+  .progress-wrap { width: 100%; }
+  .progress-bar { flex: 1; }
+  .bar-name { width: 120px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="hero-inner">
+    <div class="hero-tag">RNCP 41107 · France Compétences</div>
+    <h1>Kit formation<br><span>Marketing Digital</span></h1>
+    <p class="hero-sub">Outil interactif de cartographie des compétences pour les étudiants en 3e année de Bachelor — identifiez vos forces, vos lacunes et vos priorités d'apprentissage.</p>
+    <div class="hero-pills">
+      <span class="pill">Bachelor Marketing Digital</span>
+      <span class="pill">3e année</span>
+      <span class="pill">~120h de formation</span>
+      <span class="pill">6 modules</span>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <button class="nav-btn active" onclick="showSection('sondage', this)">Sondage de besoins</button>
+  <button class="nav-btn" onclick="showSection('resultats', this)">Mes résultats</button>
+  <button class="nav-btn" onclick="showSection('plan', this)">Plan de formation</button>
+  <button class="nav-btn" onclick="showSection('evaluation', this)">Évaluation</button>
+</nav>
+
+<!-- SECTION : SONDAGE -->
+<div class="section visible" id="sec-sondage">
+  <div class="sondage-header">
+    <div>
+      <div class="sondage-title">Cartographie de vos compétences</div>
+      <p style="color:var(--muted);font-size:13px;margin-top:4px;">Pour chaque compétence, indiquez votre niveau en cliquant sur une réponse.</p>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+      <span class="progress-label" id="prog-label">0 / 20</span>
+    </div>
+  </div>
+
+  <div id="sondage-content"></div>
+
+  <div class="btn-row">
+    <button class="btn-primary" onclick="showSection('resultats', document.querySelector('.nav-btn:nth-child(2)'))">
+      Voir mes résultats →
+    </button>
+    <button class="btn-outline" onclick="resetSondage()">Réinitialiser</button>
+  </div>
+</div>
+
+<!-- SECTION : RESULTATS -->
+<div class="section" id="sec-resultats">
+  <h2 style="font-family:'Syne',sans-serif;font-size:26px;font-weight:700;margin-bottom:8px;">Votre cartographie</h2>
+  <p style="color:var(--muted);font-size:13px;margin-bottom:32px;">Basée sur vos réponses au sondage. Complétez le sondage pour affiner ces résultats.</p>
+
+  <div class="results-grid">
+    <div class="stat-card">
+      <div class="stat-num num-know" id="res-know">—</div>
+      <div class="stat-lbl">Compétences maîtrisées</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num num-no" id="res-no">—</div>
+      <div class="stat-lbl">À développer</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num num-want" id="res-want">—</div>
+      <div class="stat-lbl">Souhaitées</div>
+    </div>
+  </div>
+
+  <div class="radar-section">
+    <div class="radar-title">Répartition par domaine</div>
+    <div id="radar-bars"></div>
+  </div>
+
+  <div class="priority-list">
+    <div class="priority-title">Priorités pédagogiques recommandées</div>
+    <div id="priority-items"></div>
+  </div>
+
+  <div class="alert">
+    Ces résultats sont utilisés par votre formateur pour adapter le séquencement des modules et identifier les ateliers pair-à-pair. Les compétences "à développer" + "souhaitées" définissent les priorités du programme.
+  </div>
+</div>
+
+<!-- SECTION : PLAN -->
+<div class="section" id="sec-plan">
+  <h2 style="font-family:'Syne',sans-serif;font-size:26px;font-weight:700;margin-bottom:8px;">Plan de formation</h2>
+  <p style="color:var(--muted);font-size:13px;margin-bottom:36px;">6 modules séquencés du macro vers l'opérationnel, alignés sur le référentiel RNCP 41107.</p>
+
+  <div class="plan-timeline">
+    <div class="plan-module mod-m1">
+      <div class="mod-box">
+        <div class="mod-header">
+          <span class="mod-num-badge" style="background:rgba(124,109,250,0.15);color:#b0a8ff;">Module 1</span>
+          <span class="mod-duration">20h</span>
+        </div>
+        <div class="mod-title-text">Stratégie de marketing digital</div>
+        <div class="mod-desc">Diagnostic digital, positionnement de l'offre, élaboration d'un plan marketing et construction d'un tableau de bord de pilotage orienté résultats.</div>
+        <div class="mod-tags-row">
+          <span class="mod-tag">Plan marketing</span><span class="mod-tag">KPIs</span><span class="mod-tag">Veille concurrentielle</span><span class="mod-tag">Reporting</span>
+        </div>
+      </div>
+    </div>
+    <div class="plan-module mod-m2">
+      <div class="mod-box">
+        <div class="mod-header">
+          <span class="mod-num-badge" style="background:rgba(46,207,168,0.15);color:#2ecfa8;">Module 2</span>
+          <span class="mod-duration">20h</span>
+        </div>
+        <div class="mod-title-text">SEO & content marketing</div>
+        <div class="mod-desc">Audit technique, recherche de mots-clés, rédaction optimisée pour le web, stratégie de netlinking et production d'un plan éditorial multicanal.</div>
+        <div class="mod-tags-row">
+          <span class="mod-tag">SEO technique</span><span class="mod-tag">Semrush</span><span class="mod-tag">Search Console</span><span class="mod-tag">Copywriting</span>
+        </div>
+      </div>
+    </div>
+    <div class="plan-module mod-m3">
+      <div class="mod-box">
+        <div class="mod-header">
+          <span class="mod-num-badge" style="background:rgba(245,166,35,0.15);color:#f5a623;">Module 3</span>
+          <span class="mod-duration">20h</span>
+        </div>
+        <div class="mod-title-text">Acquisition payante — SEA & Social Ads</div>
+        <div class="mod-desc">Création et optimisation de campagnes Google Ads et Meta Ads. Structuration des comptes, gestion du budget, amélioration du ROAS et reporting campagne.</div>
+        <div class="mod-tags-row">
+          <span class="mod-tag">Google Ads</span><span class="mod-tag">Meta Ads</span><span class="mod-tag">Budget & ROAS</span><span class="mod-tag">Ciblage</span>
+        </div>
+      </div>
+    </div>
+    <div class="plan-module mod-m4">
+      <div class="mod-box">
+        <div class="mod-header">
+          <span class="mod-num-badge" style="background:rgba(77,179,255,0.15);color:#4db3ff;">Module 4</span>
+          <span class="mod-duration">25h</span>
+        </div>
+        <div class="mod-title-text">Data & analytics marketing</div>
+        <div class="mod-desc">Maîtrise approfondie de GA4, création de rapports Looker Studio, analyse des tunnels de conversion, mise en place de tests A/B et attribution multicanale.</div>
+        <div class="mod-tags-row">
+          <span class="mod-tag">GA4</span><span class="mod-tag">Looker Studio</span><span class="mod-tag">A/B test</span><span class="mod-tag">Attribution</span>
+        </div>
+      </div>
+    </div>
+    <div class="plan-module mod-m5">
+      <div class="mod-box">
+        <div class="mod-header">
+          <span class="mod-num-badge" style="background:rgba(240,80,110,0.15);color:#f0506e;">Module 5</span>
+          <span class="mod-duration">20h</span>
+        </div>
+        <div class="mod-title-text">CRM, email & marketing automation</div>
+        <div class="mod-desc">Segmentation de base de données, conception de scénarios d'automation, campagnes email performantes, lead nurturing et stratégies de fidélisation client.</div>
+        <div class="mod-tags-row">
+          <span class="mod-tag">HubSpot / Brevo</span><span class="mod-tag">Automation</span><span class="mod-tag">Segmentation</span><span class="mod-tag">Lead scoring</span>
+        </div>
+      </div>
+    </div>
+    <div class="plan-module mod-m6">
+      <div class="mod-box">
+        <div class="mod-header">
+          <span class="mod-num-badge" style="background:rgba(163,224,72,0.15);color:#a3e048;">Module 6</span>
+          <span class="mod-duration">15h</span>
+        </div>
+        <div class="mod-title-text">Projet intégrateur & mise en situation</div>
+        <div class="mod-desc">Brief client réel : élaboration d'un plan marketing digital complet, présentation orale et défense devant jury professionnel. Mobilise l'ensemble des compétences du titre.</div>
+        <div class="mod-tags-row">
+          <span class="mod-tag">Brief client</span><span class="mod-tag">Pitch</span><span class="mod-tag">Jury professionnel</span><span class="mod-tag">RNCP</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION : ÉVALUATION -->
+<div class="section" id="sec-evaluation">
+  <h2 style="font-family:'Syne',sans-serif;font-size:26px;font-weight:700;margin-bottom:8px;">Dispositif d'évaluation</h2>
+  <p style="color:var(--muted);font-size:13px;margin-bottom:32px;">Aligné sur les objectifs pédagogiques et les modalités du titre RNCP 41107.</p>
+
+  <div class="eval-grid">
+    <div class="eval-card eval-diag">
+      <div class="eval-type">Diagnostique</div>
+      <div class="eval-name">Sondage de positionnement</div>
+      <div class="eval-desc">Le sondage que vous venez de remplir constitue l'évaluation initiale. Résultats partagés sous forme de cartographie individuelle de compétences.</div>
+      <span class="eval-moment">Avant le démarrage</span>
+    </div>
+    <div class="eval-card eval-form">
+      <div class="eval-type">Formative</div>
+      <div class="eval-name">Livrables par module</div>
+      <div class="eval-desc">Un livrable pratique par module (audit SEO, campagne Ads, rapport GA4…). Évalué sur grille de compétences RNCP avec feedback individualisé sous 48h.</div>
+      <span class="eval-moment">À chaque module</span>
+    </div>
+    <div class="eval-card eval-somm">
+      <div class="eval-type">Sommative</div>
+      <div class="eval-name">Projet intégrateur</div>
+      <div class="eval-desc">Brief client simulé : élaboration d'un plan marketing digital complet et présentation orale devant un jury de professionnels du secteur.</div>
+      <span class="eval-moment">Fin de parcours</span>
+    </div>
+    <div class="eval-card eval-auto">
+      <div class="eval-type">Auto-évaluation</div>
+      <div class="eval-name">Sondage à mi-parcours</div>
+      <div class="eval-desc">Réitération du sondage initial à mi-formation pour mesurer la progression perçue et ajuster les derniers modules si des lacunes persistent.</div>
+      <span class="eval-moment">À mi-parcours</span>
+    </div>
+  </div>
+
+  <div class="alert" style="margin-top:28px;">
+    Principe d'alignement constructif : chaque objectif pédagogique est relié à une activité d'apprentissage et à une évaluation. Objectif → activité → évaluation — les trois doivent pointer dans la même direction.
+  </div>
+</div>
+
+<script>
+const competences = [
+  { bloc: "Stratégie & pilotage", color: "#7c6dfa", items: [
+    { name: "Élaborer un plan marketing digital", tool: "Notion, Google Docs" },
+    { name: "Définir et suivre des KPIs", tool: "Looker Studio, Excel" },
+    { name: "Réaliser une veille concurrentielle", tool: "Semrush, SimilarWeb" },
+    { name: "Construire un tableau de bord de reporting", tool: "Looker Studio, GA4" },
+  ]},
+  { bloc: "SEO & contenu", color: "#2ecfa8", items: [
+    { name: "Réaliser un audit SEO technique", tool: "Screaming Frog, Semrush" },
+    { name: "Faire une recherche de mots-clés", tool: "Google Keyword Planner, Semrush" },
+    { name: "Rédiger du contenu optimisé SEO", tool: "Yoast, SurferSEO" },
+    { name: "Analyser le trafic organique", tool: "Google Search Console" },
+  ]},
+  { bloc: "Acquisition payante", color: "#f5a623", items: [
+    { name: "Créer et gérer une campagne Google Ads", tool: "Google Ads" },
+    { name: "Lancer une campagne Meta Ads", tool: "Meta Business Manager" },
+    { name: "Optimiser un budget publicitaire", tool: "Google Ads, Meta Ads" },
+    { name: "Analyser et améliorer le ROAS", tool: "Google Ads, Looker Studio" },
+  ]},
+  { bloc: "Data & analytics", color: "#4db3ff", items: [
+    { name: "Configurer et utiliser GA4", tool: "Google Analytics 4" },
+    { name: "Analyser un tunnel de conversion", tool: "GA4, Hotjar" },
+    { name: "Mettre en place un test A/B", tool: "Google Optimize, AB Tasty" },
+    { name: "Créer un rapport de performance", tool: "Looker Studio" },
+  ]},
+  { bloc: "CRM & automation", color: "#f0506e", items: [
+    { name: "Segmenter une base de données clients", tool: "HubSpot, Brevo" },
+    { name: "Concevoir un scénario d'automation", tool: "HubSpot, Make" },
+    { name: "Créer une campagne email marketing", tool: "Brevo, Mailchimp" },
+    { name: "Mettre en place un lead nurturing", tool: "HubSpot, Salesforce" },
+  ]},
+];
+
+let answers = {};
+
+function buildSondage() {
+  const container = document.getElementById('sondage-content');
+  container.innerHTML = '';
+  let globalIdx = 0;
+  competences.forEach((bloc, bi) => {
+    const div = document.createElement('div');
+    div.className = 'bloc-group';
+    let html = `<div class="bloc-label" style="color:${bloc.color};">${bloc.bloc}</div>`;
+    bloc.items.forEach((item, ii) => {
+      const key = `${bi}-${ii}`;
+      const ans = answers[key];
+      html += `<div class="comp-card ${ans ? 'answered' : ''}" id="card-${key}">
+        <div class="comp-top">
+          <div>
+            <div class="comp-name">${item.name}</div>
+            <div class="comp-tool">${item.tool}</div>
+          </div>
+        </div>
+        <div class="scale-btns">
+          <button class="scale-btn ${ans==='know'?'sel-know':''}" onclick="answer('${key}','know',this)">Je sais faire</button>
+          <button class="scale-btn ${ans==='no'?'sel-no':''}" onclick="answer('${key}','no',this)">Je ne sais pas faire</button>
+          <button class="scale-btn ${ans==='want'?'sel-want':''}" onclick="answer('${key}','want',this)">J'aimerais apprendre</button>
+        </div>
+      </div>`;
+      globalIdx++;
+    });
+    div.innerHTML = html;
+    container.appendChild(div);
+  });
+  updateProgress();
+}
+
+function answer(key, val, btn) {
+  answers[key] = val;
+  const card = document.getElementById('card-' + key);
+  card.classList.add('answered');
+  card.querySelectorAll('.scale-btn').forEach(b => {
+    b.classList.remove('sel-know', 'sel-no', 'sel-want');
+  });
+  btn.classList.add('sel-' + val);
+  updateProgress();
+}
+
+function updateProgress() {
+  const total = competences.reduce((s, b) => s + b.items.length, 0);
+  const done = Object.keys(answers).length;
+  const pct = Math.round(done / total * 100);
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-label').textContent = `${done} / ${total}`;
+}
+
+function resetSondage() {
+  answers = {};
+  buildSondage();
+}
+
+function buildResults() {
+  const total = competences.reduce((s, b) => s + b.items.length, 0);
+  const done = Object.keys(answers).length;
+  const know = Object.values(answers).filter(v => v === 'know').length;
+  const no = Object.values(answers).filter(v => v === 'no').length;
+  const want = Object.values(answers).filter(v => v === 'want').length;
+
+  document.getElementById('res-know').textContent = done > 0 ? know : '—';
+  document.getElementById('res-no').textContent = done > 0 ? no : '—';
+  document.getElementById('res-want').textContent = done > 0 ? want : '—';
+
+  // Bars par bloc
+  const barsDiv = document.getElementById('radar-bars');
+  barsDiv.innerHTML = '';
+  competences.forEach((bloc, bi) => {
+    const bItems = bloc.items.map((_, ii) => answers[`${bi}-${ii}`]);
+    const bTotal = bloc.items.length;
+    const bKnow = bItems.filter(v => v === 'know').length;
+    const bNo   = bItems.filter(v => v === 'no').length;
+    const bAnswered = bItems.filter(Boolean).length;
+    const pct = bAnswered > 0 ? Math.round(bKnow / bTotal * 100) : 0;
+    const noPct = bAnswered > 0 ? Math.round(bNo / bTotal * 100) : 0;
+
+    barsDiv.innerHTML += `
+      <div class="bar-row">
+        <div class="bar-name">${bloc.bloc}</div>
+        <div class="bar-track">
+          <div class="bar-fill-know" style="width:${pct}%;background:${bloc.color};"></div>
+        </div>
+        <div class="bar-pct">${pct}%</div>
+      </div>`;
+  });
+
+  // Priorités
+  const prioDiv = document.getElementById('priority-items');
+  if (done === 0) {
+    prioDiv.innerHTML = '<p style="color:var(--muted);font-size:13px;">Complétez le sondage pour voir vos priorités.</p>';
+    return;
+  }
+
+  const blocScores = competences.map((bloc, bi) => {
+    const bItems = bloc.items.map((_, ii) => answers[`${bi}-${ii}`]);
+    const gap = bItems.filter(v => v === 'no' || v === 'want').length;
+    return { name: bloc.bloc, color: bloc.color, gap, total: bloc.items.length };
+  }).sort((a, b) => b.gap - a.gap);
+
+  prioDiv.innerHTML = blocScores.map(b => {
+    const pct = Math.round(b.gap / b.total * 100);
+    const badge = pct >= 50 ? '<span class="prio-badge prio-high">Prioritaire</span>' : pct >= 25 ? '<span class="prio-badge prio-med">À renforcer</span>' : '';
+    return `<div class="priority-item">
+      <div class="prio-dot" style="background:${b.color};"></div>
+      <div class="prio-name">${b.name}</div>
+      ${badge}
+    </div>`;
+  }).join('');
+}
+
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('visible');
+  if (btn) btn.classList.add('active');
+  if (id === 'resultats') buildResults();
+}
+
+buildSondage();
+</script>
+</body>
+</html>
